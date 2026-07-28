@@ -43,14 +43,6 @@ const workerValidation = [
     .trim()
     .notEmpty().withMessage('Work is required')
     .isLength({ min: 2 }).withMessage('Work must be at least 2 characters'),
-
-  body('latitude')
-    .notEmpty().withMessage('Latitude is required')
-    .isFloat({ min: -90, max: 90 }).withMessage('Invalid latitude'),
-
-  body('longitude')
-    .notEmpty().withMessage('Longitude is required')
-    .isFloat({ min: -180, max: 180 }).withMessage('Invalid longitude'),
 ];
 
 export default workerValidation;

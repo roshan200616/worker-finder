@@ -23,7 +23,7 @@ export const getHouseOwnersByIdModel = async (id) => {
 export const createHouseOwnerModel = async (data) => {
     try {
         console.log(data)
-        const result = await queryExec(`insert into house_owners (name,mobileNo,email,password,area,city,state,pin,latitude,longitude) values (?,?,?,?,?,?,?,?,?,?)`, [...data])
+        const result = await queryExec(`insert into house_owners (owner_name,mobileNo,email,password,area,city,state,pin) values (?,?,?,?,?,?,?,?)`, [...data])
         return result
     }
     catch (err) {
