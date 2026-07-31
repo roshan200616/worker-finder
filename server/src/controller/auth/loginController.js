@@ -4,7 +4,16 @@ import bcrypt from "bcrypt";
 
 export const loginController = async (req, res) => {
     try {
+      
         const { email, password, tableName } = req.body
+            if(email ){
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+            if(!emailRegex.test(email)){
+                return res.status(400).json({message:"Invalid email "})
+            }
+           
+        }
+      
         const result = await LoginModel(email, tableName)
         if (result.length === 0) {
             return res.status(404).json({ "message": "User not found" })
@@ -17,8 +26,9 @@ export const loginController = async (req, res) => {
                 return res.status(401).json({ "message": "Invalid password" })
             }
             else {
-                const { user, password, createdAt, updateAt, deleteAt, longitude, latitude } = result[0]
-                const token = jwt.sign({ user }, process.env.JWT_SECRET, { expiresIn: '5h' })
+                const { user, password, createdAt, updateAt, deleteAt} = result[0]
+                console.log(process.env.DB_SECRET)
+                const token = jwt.sign({ user }, process.env.DB_SECRET, { expiresIn: '5h' })
                 return res.status(200).json(token)
             }
 

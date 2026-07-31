@@ -37,7 +37,7 @@ export const getWorkerByIdModel = async (id)=>{
 
 export const createWorkersModel = async (data)=>{
     try{
-        const result = await queryExec(`insert into Workers( name,
+        const result = await queryExec(`insert into Workers( worker_name,
             mobileNo,
             email,
             password,
@@ -45,8 +45,7 @@ export const createWorkersModel = async (data)=>{
             city,
             state,
             pin,
-            latitude,
-            longitude)values(?,?,?,?,?,?,?,?,?,?)`,[...data])
+            work)values(?,?,?,?,?,?,?,?,?)`,[...data])
         return result
     }
     catch(err){

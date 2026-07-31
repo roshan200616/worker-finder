@@ -39,13 +39,6 @@ const houseOwnersValidation = [
     .notEmpty().withMessage('PIN code is required')
     .matches(/^[1-9][0-9]{5}$/).withMessage('Invalid PIN code'),
 
-  body('latitude')
-    .notEmpty().withMessage('Latitude is required')
-    .isFloat({ min: -90, max: 90 }).withMessage('Invalid latitude'),
-
-  body('longitude')
-    .notEmpty().withMessage('Longitude is required')
-    .isFloat({ min: -180, max: 180 }).withMessage('Invalid longitude'),
-];
+  ];
 
 export default houseOwnersValidation;

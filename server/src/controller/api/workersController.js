@@ -106,7 +106,8 @@ export const createWorker = async (req, res) => {
     try {
         const errors = validationResult(req)
         if (!errors.isEmpty()) {
-            res.status(400).json({ errors: errors.array() })
+            const err = errors.array()
+            res.status(400).json({ errors: err[0].msg})
             return
         }
         
@@ -119,8 +120,7 @@ export const createWorker = async (req, res) => {
             city,
             state,
             pin,
-            latitude,
-            longitude
+            work
         } = req.body;
         const values = [       
             name,
@@ -131,10 +131,9 @@ export const createWorker = async (req, res) => {
             city,
             state,
             pin,
-            latitude,
-            longitude
+            work
         ]
-    
+        console.log(values)
         const result = await createWorkersModel(values)
       if(result.affectedRows === 0){
          res.status(400).json("Failed to create worker")

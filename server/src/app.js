@@ -1,6 +1,6 @@
 import express from "express";
 
-
+import cors from "cors";
 // import api router 
 import  workersApi from "./routers/api/workersApiRouter.js"
 import houseOwnerApi from "./routers/api/houseOwnerApiRouter.js"
@@ -9,7 +9,7 @@ import login  from "./routers/auth/loginRouter.js"
 
 
 const app = express();
-
+app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 

@@ -93,8 +93,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Layout Utilities */
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: 1290px;
   padding: 0 1.5rem;
 }
 
@@ -228,4 +227,22 @@ h1, h2, h3, h4, h5, h6 {
   .dashboard-layout {
     grid-template-columns: 1fr;
   }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
 }
