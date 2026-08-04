@@ -9,24 +9,24 @@ import {getHouseOwners, getHouseOwnerById, createHouseOwner,updateHouseOwner,
     updateReview
 
 } from "../../controller/api/houseOwnerController.js"
-
+import {verifyToken} from "../../controller/middleware/auth.js"
 import houseOwnersValidation from "../../validators/houseOwnerValidator.js"
 const router = express.Router()
 
-router.get("/", getHouseOwners)
-router.get("/:id", getHouseOwnerById)
-router.get("/reviews/:id",showReviews)
+router.get("/",verifyToken, getHouseOwners)
+router.get("/:id", verifyToken, getHouseOwnerById)
+router.get("/reviews/:id",verifyToken,showReviews)
 
-router.post("/create/review",createReview)
+router.post("/create/review",verifyToken,createReview)
 router.post("/", houseOwnersValidation, createHouseOwner)
-router.post("/create/job",createJob)
+router.post("/create/job",verifyToken,createJob)
 
-router.put("/:id", houseOwnersValidation, updateHouseOwner)
-router.put("/update/job/:id",updateJob)
-router.put("/update/review/:id",updateReview)
+router.put("/:id", verifyToken, houseOwnersValidation, updateHouseOwner)
+router.put("/update/job/:id",verifyToken,updateJob)
+router.put("/update/review/:id",verifyToken,updateReview)
 
 
-router.delete("/:id", deleteHouseOwner)
-router.delete("/delete/review/:id",deleteReview)    
+router.delete("/:id", verifyToken, deleteHouseOwner)
+router.delete("/delete/review/:id",verifyToken,deleteReview)    
 
 export default router
