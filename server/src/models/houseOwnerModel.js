@@ -3,7 +3,6 @@ import queryExec from "../config/dbConnection.js";
 export const getHouseOwnersModel = async () => {
     try {
         const result = await queryExec(`select * from house_owners`)
-        console.log(result)
         return result
 
     }

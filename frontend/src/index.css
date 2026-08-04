@@ -1,20 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-dark: #0f172a;
-  --bg-darker: #020617;
-  --bg-card: rgba(30, 41, 59, 0.7);
-  --bg-input: rgba(15, 23, 42, 0.6);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent-primary: #3b82f6;
-  --accent-hover: #2563eb;
+  --bg-light: #effaf4;
+  --bg-surface: #ffffff;
+  --bg-muted: #f0fdf4;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-primary: #047857;
+  --accent-hover: #065f46;
   --accent-secondary: #10b981;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-glow: 0 0 15px rgba(59, 130, 246, 0.3);
+  --border-color: #d1fae5;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 36px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.18);
 }
 
 * {
@@ -27,8 +26,8 @@
 body {
   background-color: var(--bg-darker);
   background-image: 
-    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(246, 184, 59, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(178, 158, 70, 0.15) 0px, transparent 50%);
   color: var(--text-main);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -119,8 +118,12 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 0.85rem;
   border-radius: 0.5rem;
   font-weight: 500;
+  line-height: 30px;
   transition: all 0.2s;
   cursor: pointer;
   outline: none;
@@ -130,7 +133,6 @@ h1, h2, h3, h4, h5, h6 {
 .btn-primary {
   background-color: var(--accent-primary);
   color: white;
-  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
 }
 .btn-primary:hover {
   background-color: var(--accent-hover);
@@ -140,7 +142,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-secondary {
   background-color: var(--accent-secondary);
   color: white;
-  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.18);
 }
 .btn-secondary:hover {
   background-color: #059669;
@@ -153,16 +155,16 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--border-color);
 }
 .btn-outline:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(4, 120, 87, 0.08);
 }
 
 .btn-ghost {
   background-color: transparent;
-  color: var(--text-muted);
+  color: var(--accent-primary);
 }
 .btn-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: var(--text-main);
+  background-color: rgba(4, 120, 87, 0.08);
+  color: var(--accent-hover);
 }
 
 .btn-sm { padding: 0.375rem 0.75rem; font-size: 0.875rem; }
@@ -239,7 +241,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.3);
+  background: rgb(4 4 4 / 63%);
   border-radius: 5px;
 }
 
