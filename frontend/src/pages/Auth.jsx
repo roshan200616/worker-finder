@@ -35,7 +35,8 @@ const Auth = () => {
     clearMessages();
     setLoading(true);
     try {
-      const response = await fetch(`${apiBase}/api/login/`, {
+      const role = accountType === 'worker' ? 'worker' : 'houseowner';
+      const response = await fetch(`${apiBase}/api/login/?role=${role}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -43,7 +44,6 @@ const Auth = () => {
         body: JSON.stringify({
           email,
           password,
-          tableName,
         }),
       });
       
@@ -81,9 +81,7 @@ const Auth = () => {
         area,
         city,
         state: stateValue,
-        pin,
-        ...(accountType === 'worker' ? { work } : {}),
-      };
+        pin      };
 
       const response = await fetch(endpoint, {
         method: 'POST',

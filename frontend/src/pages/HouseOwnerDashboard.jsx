@@ -2,8 +2,33 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Home, ArrowRight, CheckCircle2, Search, PlusCircle } from 'lucide-react';
 import './Dashboard.css';
+import { useRef } from 'react';
+import { useEffect } from 'react';
 
-const HouseOwnerDashboard = () => {
+const HouseOwnerDashboard = () => {  
+  useEffect(() => {
+
+    const fetchData = async () => {
+        try {
+
+            const id = localStorage.getItem('userId');
+
+            const response = await fetch(
+                `http://localhost:3000/api/houseowner/${id}`
+            );
+
+            const data = await response.json();
+
+            console.log(data);
+
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
+    fetchData();
+
+}, []);
   return (
     <div className="dashboard-page">
       <div className="dashboard-shell">

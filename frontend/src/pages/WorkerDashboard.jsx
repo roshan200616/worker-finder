@@ -1,16 +1,42 @@
 import React from 'react';
+
 import { Link } from 'react-router-dom';
 import { Briefcase, CalendarDays, CheckCircle2, Sparkles, ArrowRight, Clock3 } from 'lucide-react';
 import './Dashboard.css';
-
+import { useEffect } from 'react';
 const WorkerDashboard = () => {
+  const [data, setData] = React.useState("");
+  useEffect(() => {
+
+    const fetchData = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(
+          `http://localhost:3000/api/workers/me`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}
+                  `}
+
+        });
+
+        const userData = await response.json();
+        setData(userData)
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    fetchData();
+
+  }, []); 
   return (
     <div className="dashboard-page">
       <div className="dashboard-shell">
         <div className="dashboard-topbar">
           <div>
             <p className="dashboard-pill"><Briefcase size={16} /> Worker Dashboard</p>
-            <h1 className="dashboard-title">Hi Rahul, your day is ready</h1>
+            <h1 className="dashboard-title">Hi {data.worker_name}, your day is ready</h1>
             <p className="dashboard-subtitle">See your jobs, new requests, and simple next steps in one place.</p>
           </div>
           <Link to="/" className="btn btn-outline">Back home</Link>

@@ -3,7 +3,6 @@ import jwt from "jsonwebtoken";
 export const verifyToken = (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
-        console.log(authHeader)
         if (!authHeader) {
             return res.status(401).json({
                 message: "Unauthorized"
@@ -23,8 +22,7 @@ export const verifyToken = (req, res, next) => {
             process.env.DB_SECRET
         );
 
-        req.user = decoded;
-
+        req.user = decoded;        
         next();
 
     } catch (err) {

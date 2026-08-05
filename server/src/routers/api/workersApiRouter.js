@@ -13,7 +13,7 @@ import {getWorkers,getWorkerById,createWorker,updateWorker,deleteWorker,softDele
 const router = express.Router()
 router.get("/", verifyToken, getWorkers)
 router.get("/jobs",verifyToken ,getJob)
-router.get("/:id", verifyToken, getWorkerById)
+router.get("/me", verifyToken, getWorkerById)
 router.get("/accepted/job/:id",verifyToken,showAccpetedJobs)
 router.get("/reviews/:id",verifyToken,showReviews)
 

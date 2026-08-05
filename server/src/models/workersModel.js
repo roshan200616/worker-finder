@@ -20,7 +20,8 @@ export const getWorkersModel = async () => {
 
 export const getWorkerByIdModel = async (id)=>{
     try{
-        const result = await queryExec(`select  name,
+        console.log(id)
+        const result = await queryExec(`select  worker_name,
             mobileNo,
             email,
             area,

@@ -7,6 +7,7 @@ export const loginController = async (req, res) => {
       
         const { email, password} = req.body
         const role = req.query.role
+        console.log(role)
             if(email ){
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
             if(!emailRegex.test(email)){
@@ -16,6 +17,7 @@ export const loginController = async (req, res) => {
         }
       
         const result = await LoginModel(email, role)
+
         if (result.length === 0) {
             return res.status(404).json({ "message": "User not found" })
         }
@@ -27,7 +29,7 @@ export const loginController = async (req, res) => {
                 return res.status(401).json({ "message": "Invalid email or password" })
             }
             else {
-                const { user, password, createdAt, updateAt, deleteAt} = result[0]
+                const {password, createdAt, updateAt, deleteAt,...user} = result[0]
                 const token = jwt.sign({ user }, process.env.DB_SECRET, { expiresIn: '5h' })
                 return res.status(200).json(token)
             }
