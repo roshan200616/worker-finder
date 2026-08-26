@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, User, ArrowRight, Phone, MapPin, Briefcase } from 'lucide-react';
 import './Auth.css';
+import { getErrorMessage } from '../api/workerApi';
 
 const Auth = () => {
   const navigate = useNavigate();
-  const apiBase =  'http://localhost:3000';
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -36,27 +37,29 @@ const Auth = () => {
     setLoading(true);
     try {
       const role = accountType === 'worker' ? 'worker' : 'houseowner';
-      const response = await fetch(`${apiBase}/api/login/?role=${role}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email,
-          password,
-        }),
-      });
-      
-      const data = await response.json();
+      let response;
+      try {
+        response = await fetch(`${apiBase}/api/login/?role=${role}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+      } catch {
+        throw new Error('Unable to connect to the server. Please check your connection and try again.');
+      }
+
+      const responseText = await response.text();
+      let data;
+      try { data = responseText ? JSON.parse(responseText) : null; } catch { data = responseText; }
       if (!response.ok) {
-        throw new Error(data.message || 'Sign in failed');
+        throw new Error(getErrorMessage(data, `Sign in failed (${response.status}).`));
       }
     
       localStorage.setItem('token', data);
       const nextPath = accountType === 'worker' ? '/dashboard/worker' : '/dashboard/house-owner';
       navigate(nextPath, { replace: true });
     } catch (err) {
-      setError(err.message|| "Sign in failed");
+      setError(getErrorMessage(err, 'Sign in failed.'));
     } finally {
       setLoading(false);
     }
@@ -83,24 +86,29 @@ const Auth = () => {
         state: stateValue,
         pin      };
 
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
+      let response;
+      try {
+        response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } catch {
+        throw new Error('Unable to connect to the server. Please check your connection and try again.');
+      }
 
       const text = await response.text();
+      let data;
+      try { data = text ? JSON.parse(text) : null; } catch { data = text; }
       if (!response.ok) {
-        throw new Error(text || 'Sign up failed');
+        throw new Error(getErrorMessage(data, `Sign up failed (${response.status}).`));
       }
 
       setMessage(`${accountType === 'worker' ? 'Worker' : 'House Owner'} account created successfully`);
       const nextPath = accountType === 'worker' ? '/dashboard/worker' : '/dashboard/house-owner';
       navigate(nextPath, { replace: true });
     } catch (err) {
-      setError(err.message || 'Sign up failed');
+      setError(getErrorMessage(err, 'Sign up failed.'));
     } finally {
       setLoading(false);
     }

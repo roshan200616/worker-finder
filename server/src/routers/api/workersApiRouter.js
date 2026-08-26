@@ -1,5 +1,4 @@
 import express from "express";
-// import db file
 //import validation file
 import workerValidation from "../../validators/workerValidator.js";
 //import the controller

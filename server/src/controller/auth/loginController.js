@@ -7,7 +7,6 @@ export const loginController = async (req, res) => {
       
         const { email, password} = req.body
         const role = req.query.role
-        console.log(role)
             if(email ){
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
             if(!emailRegex.test(email)){

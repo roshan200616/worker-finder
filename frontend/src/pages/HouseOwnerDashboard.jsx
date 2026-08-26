@@ -4,8 +4,13 @@ import { Home, ArrowRight, CheckCircle2, Search, PlusCircle } from 'lucide-react
 import './Dashboard.css';
 import { useRef } from 'react';
 import { useEffect } from 'react';
+import { getErrorMessage } from '../api/workerApi';
+
+const apiBase = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 const HouseOwnerDashboard = () => {  
+  const [error, setError] = React.useState('');
+
   useEffect(() => {
 
     const fetchData = async () => {
@@ -14,15 +19,20 @@ const HouseOwnerDashboard = () => {
             const id = localStorage.getItem('userId');
 
             const response = await fetch(
-                `http://localhost:3000/api/houseowner/${id}`
+              `${apiBase}/api/houseowner/${id}`
             );
 
-            const data = await response.json();
+            const text = await response.text();
+            let data;
+            try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+            if (!response.ok) {
+              throw new Error(getErrorMessage(data, `Unable to find dashboard data (${response.status}).`));
+            }
 
             console.log(data);
 
         } catch (error) {
-            console.log(error);
+          setError(getErrorMessage(error, 'Unable to load your dashboard.'));
         }
     };
 
@@ -40,6 +50,7 @@ const HouseOwnerDashboard = () => {
           </div>
           <Link to="/" className="btn btn-outline">Back home</Link>
         </div>
+        {error && <div className="dashboard-error" role="alert">{error}</div>}
 
         <div className="dashboard-grid">
           <section className="dashboard-card">
