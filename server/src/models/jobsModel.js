@@ -4,7 +4,7 @@ export const getJobsmodel = async () => {
     try {
         const result = await queryExec(`select 
    j.id,
-  o.name,
+  o.owner_name,
   j.workType,
   j.scheduledTime,
   h.houseNO,
@@ -28,7 +28,7 @@ export const getAcceptedjobsModel = async (id,value) => {
     const result = await queryExec(`select 
    j.id,
    j.workType,
-   o.name,
+   o.owner_name,
    j.scheduledTime,
   h.houseNO,
   h.street,

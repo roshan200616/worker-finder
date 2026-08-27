@@ -6,6 +6,7 @@ import {
  deleteWorkerModel,
  softDeleteModel
 } from "../../models/workersModel.js";
+
 import { getJobsmodel,acceptJobmodel ,getAcceptedjobsModel} from "../../models/jobsModel.js";
 import { getReviewsModel } from "../../models/reviewsModel.js";
 import { validationResult } from "express-validator";
@@ -49,7 +50,7 @@ export const getJob =  async (req,res) =>{
 
 export const getWorkerById = async (req, res) => {
     try {
-        const id = req.params.id;
+        const id =  req.user.user.id 
         const result = await getWorkerByIdModel(id)
         if(result.length === 0){
             res.status(404).json("Not found")
