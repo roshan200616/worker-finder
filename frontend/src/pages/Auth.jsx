@@ -20,6 +20,9 @@ const Auth = () => {
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
   const [isLogin, setIsLogin] = useState(true);
+  const [isReset, setIsReset] = useState(false);
+  const [useOtp, setUseOtp] = useState(false);
+  const [otp, setOtp] = useState('');
   const [accountType, setAccountType] = useState('worker');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -32,6 +35,27 @@ const Auth = () => {
     setMessage("");
   };
 
+  const requestOtp = async (purpose) => {
+    clearMessages();
+    setLoading(true);
+    try {
+      const response = await fetch(`${apiBase}/api/otp/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, purpose }),
+      });
+      const text = await response.text();
+      let data;
+      try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+      if (!response.ok) throw new Error(getErrorMessage(data, 'Unable to send OTP.'));
+      setMessage('OTP sent. Check your email.');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Unable to send OTP.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleLogin = async () => {
     clearMessages();
     setLoading(true);
@@ -39,10 +63,10 @@ const Auth = () => {
       const role = accountType === 'worker' ? 'worker' : 'houseowner';
       let response;
       try {
-        response = await fetch(`${apiBase}/api/login/?role=${role}`, {
+        response = await fetch(`${apiBase}${useOtp ? '/api/otp/login' : `/api/login/?role=${role}`}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password }),
+          body: JSON.stringify(useOtp ? { email, otp, role } : { email, password }),
         });
       } catch {
         throw new Error('Unable to connect to the server. Please check your connection and try again.');
@@ -60,6 +84,30 @@ const Auth = () => {
       navigate(nextPath, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err, 'Sign in failed.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleReset = async () => {
+    clearMessages();
+    setLoading(true);
+    try {
+      const response = await fetch(`${apiBase}/api/otp/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, otp, password, role: accountType === 'worker' ? 'worker' : 'houseowner' }),
+      });
+      const text = await response.text();
+      let data;
+      try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+      if (!response.ok) throw new Error(getErrorMessage(data, 'Unable to reset password.'));
+      setMessage('Password reset successfully. You can sign in now.');
+      setIsReset(false);
+      setUseOtp(false);
+      setOtp('');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Unable to reset password.'));
     } finally {
       setLoading(false);
     }
@@ -116,7 +164,9 @@ const Auth = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (isLogin) {
+    if (isReset) {
+      await handleReset();
+    } else if (isLogin) {
       await handleLogin();
     } else {
       await handleSignup();
@@ -133,7 +183,7 @@ const Auth = () => {
             </div>
             <div>
               <h1 className="auth-heading">{isLogin ? 'Welcome back' : 'Create your account'}</h1>
-              <p className="auth-subtitle">{isLogin ? 'Sign in and start using HireHand.' : 'Choose worker or house owner to continue.'}</p>
+              <p className="auth-subtitle">{isReset ? 'Use an email code to choose a new password.' : isLogin ? 'Sign in and start using HireHand.' : 'Choose worker or house owner to continue.'}</p>
             </div>
           </div>
           <Link to="/" className="btn btn-ghost">Back home</Link>
@@ -157,7 +207,8 @@ const Auth = () => {
         </div>
 
         <form className="auth-form" onSubmit={handleSubmit}>
-          {!isLogin && (
+          {isReset && <div className="input-action-row"><div className="input-group"><Mail size={18} /><input type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} /></div><button type="button" className="btn btn-outline" onClick={() => requestOtp('reset')} disabled={loading}>Send OTP</button></div>}
+          {!isLogin && !isReset && (
             <>
               <div className="input-group">
                 <User size={18} />
@@ -180,7 +231,7 @@ const Auth = () => {
             </>
           )}
 
-          <div className="input-group">
+          {!isReset && <div className="input-group">
             <Mail size={18} />
             <input
               type="email"
@@ -188,9 +239,9 @@ const Auth = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-          </div>
+          </div>}
 
-          <div className="input-group">
+          {!isReset && !useOtp && <div className="input-group">
             <Lock size={18} />
             <input
               type="password"
@@ -198,9 +249,12 @@ const Auth = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-          </div>
+          </div>}
 
-          {!isLogin && (
+          {isReset && <><div className="input-action-row"><div className="input-group"><Lock size={18} /><input type="text" inputMode="numeric" placeholder="6-digit OTP" value={otp} onChange={(e) => setOtp(e.target.value)} /></div></div><div className="input-group"><Lock size={18} /><input type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} /></div></>}
+          {isLogin && !isReset && useOtp && <div className="input-action-row"><div className="input-group"><Lock size={18} /><input type="text" inputMode="numeric" placeholder="6-digit OTP" value={otp} onChange={(e) => setOtp(e.target.value)} /></div><button type="button" className="btn btn-outline" onClick={() => requestOtp('login')} disabled={loading}>Send OTP</button></div>}
+
+          {!isLogin && !isReset && (
             <>
               <div className="input-group">
                 <Lock size={18} />
@@ -262,7 +316,7 @@ const Auth = () => {
           )}
 
           <button type="submit" className="btn btn-primary" disabled={loading}>
-            {loading ? 'Processing...' : isLogin ? `Sign in as ${accountType === 'worker' ? 'Worker' : 'House owner'}` : 'Create account'}
+            {loading ? 'Processing...' : isReset ? 'Reset password' : isLogin ? `Sign in as ${accountType === 'worker' ? 'Worker' : 'House owner'}` : 'Create account'}
           </button>
 
           {(message || error) && (
@@ -274,11 +328,12 @@ const Auth = () => {
         </form>
 
         <div className="auth-footer">
-          <p className="auth-note">
-            {isLogin ? 'New here? Create an account to start.' : 'Already have an account? Sign in now.'}
-          </p>
-          <button type="button" className="btn btn-ghost" onClick={() => { setIsLogin(!isLogin); clearMessages(); }}>
-            {isLogin ? 'Create account' : 'Sign in'}
+          {!isReset && isLogin && <button type="button" className="btn btn-ghost" onClick={() => { setIsReset(true); clearMessages(); }}>Forgot password?</button>}
+          {!isReset && isLogin && <button type="button" className="btn btn-ghost" onClick={() => { setUseOtp(!useOtp); setOtp(''); clearMessages(); }}>{useOtp ? 'Use password instead' : 'Sign in with OTP'}</button>}
+          {!isReset && <p className="auth-note">{isLogin ? 'New here? Create an account to start.' : 'Already have an account? Sign in now.'}</p>}
+          {isReset && <p className="auth-note">Remembered your password?</p>}
+          <button type="button" className="btn btn-ghost" onClick={() => { setIsReset(false); setIsLogin(isReset ? true : !isLogin); setUseOtp(false); clearMessages(); }}>
+            {isReset ? 'Back to sign in' : isLogin ? 'Create account' : 'Sign in'}
           </button>
         </div>
       </div>

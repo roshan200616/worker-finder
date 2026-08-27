@@ -144,6 +144,9 @@
 .auth-form > .btn-primary { height: 44px; border-radius: 3px; background: #e8795a; color: #fffaf2; font-weight: 800; }
 .auth-form > .btn-primary:hover { background: #c85d42; }
 .auth-footer .btn-ghost { color: #9b4937; }
+.input-action-row { display: grid; grid-template-columns: 1fr auto; gap: .65rem; align-items: center; }
+.input-action-row .btn { height: 44px; white-space: nowrap; border-color: #d9cdbc; color: #9b4937; }
+.input-action-row .input-group input { min-width: 0; }
 
 @media (max-width: 640px) {
   .auth-card {
@@ -154,4 +157,6 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .input-action-row { grid-template-columns: 1fr; }
 }
